@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { User, UserDocument } from './schemas/user.schema';
@@ -24,11 +24,22 @@ export class UsersService {
   }
 
   async updateProfile(userId: string, input: UpdateUserInput): Promise<UserDocument> {
-    const user = await this.userModel.findByIdAndUpdate(
-      userId,
-      { name: input.name },
-      { new: true },
-    );
+    const updates: Record<string, unknown> = {};
+
+    if (input.name !== undefined) updates.name = input.name;
+
+    if (input.email !== undefined) {
+      const existing = await this.userModel.findOne({ email: input.email, _id: { $ne: userId } });
+      if (existing) throw new ConflictException('Email is already in use');
+      updates.email = input.email;
+      updates.emailVerifiedAt = null;
+    }
+
+    if (input.password !== undefined) {
+      updates.password = await HashUtil.hashPassword(input.password);
+    }
+
+    const user = await this.userModel.findByIdAndUpdate(userId, updates, { new: true });
     if (!user) throw new NotFoundException('User not found');
     return user;
   }

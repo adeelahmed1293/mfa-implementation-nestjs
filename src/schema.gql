@@ -62,7 +62,9 @@ type TwoFactorSetupResponse {
 }
 
 input UpdateUserInput {
+  email: String
   name: String
+  password: String
 }
 
 type User {
