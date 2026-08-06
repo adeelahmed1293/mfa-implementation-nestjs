@@ -11,10 +11,8 @@ export default () => ({
     tempExpiresIn: process.env.JWT_TEMP_EXPIRES_IN || '5m',
   },
   mail: {
-    host: process.env.MAIL_HOST,
-    port: Number(process.env.MAIL_PORT) || 587,
-    user: process.env.MAIL_USER,
-    password: process.env.MAIL_PASSWORD,
+    user: process.env.EMAIL_USER,
+    password: process.env.EMAIL_PASS,
   },
   otp: {
     expiresInMinutes: Number(process.env.OTP_EXPIRES_IN_MINUTES) || 5,

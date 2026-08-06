@@ -8,8 +8,7 @@ export class MailService {
 
   constructor(private configService: ConfigService) {
     this.transporter = nodemailer.createTransport({
-      host: this.configService.get('mail.host'),
-      port: this.configService.get('mail.port'),
+      service: 'gmail',
       auth: {
         user: this.configService.get('mail.user'),
         pass: this.configService.get('mail.password'),
@@ -27,15 +26,14 @@ export class MailService {
         ? 'Email Verification Code'
         : 'Login Verification Code';
 
-    const text = `Your verification code is: ${code}
-
-This code expires in 5 minutes. Do not share this code with anyone.`;
+    const text = `Your OTP code is ${code}. It expires in 5 minutes. Do not share this code with anyone.`;
 
     await this.transporter.sendMail({
-      from: this.configService.get('mail.user'),
+      from: `"YourApp" <${this.configService.get('mail.user')}>`,
       to,
       subject,
       text,
+      html: `<p>Your OTP code is <b>${code}</b>. It expires in 5 minutes.</p>`,
     });
   }
 }
