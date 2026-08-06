@@ -9,9 +9,29 @@ import { AuthModule } from './modules/auth/auth.module';
 import { TwoFactorModule } from './modules/two-factor/two-factor.module';
 import { MfaModule } from './modules/mfa/mfa.module';
 import { CommonModule } from './common/common.module';
+import { ConfigModule } from '@nestjs/config';
+import configuration from './config/configuration';
+import { MongooseModule } from '@nestjs/mongoose';
+import { ConfigService } from '@nestjs/config';
 
 @Module({
    imports: [
+
+ConfigModule.forRoot({
+  isGlobal:true,
+  load:[configuration]
+}),
+
+
+MongooseModule.forRootAsync({
+  inject: [ConfigService],
+  useFactory: (configService: ConfigService) => ({
+    uri: configService.get<string>('mongodb.uri'),
+  }),
+}),
+
+
+
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
 
