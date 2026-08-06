@@ -12,12 +12,12 @@ export default () => ({
   },
   mail: {
     host: process.env.MAIL_HOST,
-    port: parseInt(process.env.MAIL_PORT, 10) || 587,
+    port: Number(process.env.MAIL_PORT) || 587,
     user: process.env.MAIL_USER,
     password: process.env.MAIL_PASSWORD,
   },
   otp: {
-    expiresInMinutes: parseInt(process.env.OTP_EXPIRES_IN_MINUTES, 10) || 5,
+    expiresInMinutes: Number(process.env.OTP_EXPIRES_IN_MINUTES) || 5,
   },
-  backupCodesCount: parseInt(process.env.BACKUP_CODES_COUNT, 10) || 10,
+  backupCodesCount: Number(process.env.BACKUP_CODES_COUNT) || 10,
 });

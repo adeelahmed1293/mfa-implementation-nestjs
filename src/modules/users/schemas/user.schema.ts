@@ -36,6 +36,12 @@ export class User {
 
   @Prop({ type: [BackupCodeSchema], default: [] })
   backupCodes: BackupCode[];
+
+  @Prop({ type: Date })
+  createdAt: Date;
+
+  @Prop({ type: Date })
+  updatedAt: Date;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

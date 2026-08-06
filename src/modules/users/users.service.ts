@@ -15,7 +15,7 @@ export class UsersService {
     return user.save();
   }
 
-  async findById(id: string): Promise<UserDocument> {
+  async findById(id: string): Promise<UserDocument | null> {
     return this.userModel.findById(id);
   }
 
@@ -70,8 +70,8 @@ export class UsersService {
       id: user._id.toString(),
       email: user.email,
       name: user.name,
-      emailVerifiedAt: user.emailVerifiedAt,
-      twoFactorEnabledAt: user.twoFactorEnabledAt,
+      emailVerifiedAt: user.emailVerifiedAt ?? undefined,
+      twoFactorEnabledAt: user.twoFactorEnabledAt ?? undefined,
       isEmailVerified: !!user.emailVerifiedAt,
       isTwoFactorEnabled: !!user.twoFactorEnabledAt,
       createdAt: user.createdAt,

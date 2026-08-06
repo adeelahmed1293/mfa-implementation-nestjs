@@ -7,7 +7,7 @@ import { AuthService } from '../auth/auth.service';
 import { GqlAuthGuard } from '../../common/guards/gql-auth.guard';
 import { MfaGuard } from '../../common/guards/mfa.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
-import { User as UserDocument } from '../users/schemas/user.schema';
+import type { UserDocument } from '../users/schemas/user.schema';
 
 @Resolver()
 export class TwoFactorResolver {

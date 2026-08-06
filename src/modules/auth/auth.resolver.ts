@@ -7,7 +7,7 @@ import { LoginInput } from './dto/login.input';
 import { AuthService } from './auth.service';
 import { GqlAuthGuard } from '../../common/guards/gql-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
-import { User as UserDocument } from '../users/schemas/user.schema';
+import type { UserDocument } from '../users/schemas/user.schema';
 
 @Resolver()
 export class AuthResolver {

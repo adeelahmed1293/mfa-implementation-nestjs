@@ -70,6 +70,9 @@ export class AuthService {
     }
 
     const user = await this.usersService.findById(validated.id);
+    if (!user) {
+      throw new UnauthorizedException('User not found');
+    }
 
     // Check if email is verified (optional, depends on your flow)
     // if (!user.emailVerifiedAt) {
