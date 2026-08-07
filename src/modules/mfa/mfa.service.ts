@@ -40,12 +40,14 @@ export class MfaService {
   }
 
   async verifyOtp(userId: string, code: string, type: string): Promise<boolean> {
-    const otp = await this.otpModel.findOne({
-      userId,
-      type,
-      usedAt: null,
-      expiresAt: { $gt: new Date() },
-    });
+    const otp = await this.otpModel
+      .findOne({
+        userId,
+        type,
+        usedAt: null,
+        expiresAt: { $gt: new Date() },
+      })
+      .sort({ createdAt: -1 });
 
     if (!otp) throw new BadRequestException('Invalid or expired OTP');
 

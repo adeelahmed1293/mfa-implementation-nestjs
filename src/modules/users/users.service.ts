@@ -69,11 +69,9 @@ export class UsersService {
   }
 
   async markBackupCodeUsed(userId: string, codeIndex: number): Promise<void> {
-    await this.userModel.findByIdAndUpdate(userId, {
-      $set: { 'backupCodes.$[elem].usedAt': new Date() },
-    }, {
-      arrayFilters: [{ 'elem._id': codeIndex }],
-    });
+    const update: Record<string, Date> = {};
+    update[`backupCodes.${codeIndex}.usedAt`] = new Date();
+    await this.userModel.findByIdAndUpdate(userId, { $set: update });
   }
 
   toGraphQL(user: UserDocument): UserEntity {
