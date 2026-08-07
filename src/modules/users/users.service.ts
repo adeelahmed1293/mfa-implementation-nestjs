@@ -44,17 +44,28 @@ export class UsersService {
     return user;
   }
 
+
+
   async markEmailVerified(userId: string): Promise<void> {
     await this.userModel.findByIdAndUpdate(userId, { emailVerifiedAt: new Date() });
   }
+
+
+
 
   async setTwoFactorSecret(userId: string, secret: string): Promise<void> {
     await this.userModel.findByIdAndUpdate(userId, { twoFactorSecret: secret });
   }
 
+
+
+
   async enableTwoFactor(userId: string): Promise<void> {
     await this.userModel.findByIdAndUpdate(userId, { twoFactorEnabledAt: new Date() });
   }
+
+
+
 
   async disableTwoFactor(userId: string): Promise<void> {
     await this.userModel.findByIdAndUpdate(userId, {
@@ -63,10 +74,15 @@ export class UsersService {
     });
   }
 
+
+
   async setBackupCodes(userId: string, hashedCodes: string[]): Promise<void> {
     const backupCodes = hashedCodes.map((code) => ({ code, usedAt: null }));
     await this.userModel.findByIdAndUpdate(userId, { backupCodes });
   }
+
+
+  
 
   async markBackupCodeUsed(userId: string, codeIndex: number): Promise<void> {
     const update: Record<string, Date> = {};
